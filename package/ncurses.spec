@@ -1,8 +1,8 @@
 Summary: shared libraries for terminal handling
 Name: ncurses6
-Version: 6.4
-Release: 20230311
-License: X11
+Version: 6.6
+Release: 20251230
+License: X11 License Distribution Modification Variant
 Group: Development/Libraries
 URL: https://invisible-island.net/ncurses/
 Source: https://invisible-island.net/archives/ncurses/ncurses-%{version}-%{release}.tgz
@@ -69,15 +69,17 @@ This package is used for testing ABI %{MY_ABI}.
 	--disable-leaks \\\
 	--disable-macros  \\\
 	--disable-overwrite  \\\
-	%{_test_relink}  \\\
+	--disable-root-access \\\
+	--disable-root-environ \\\
+	--disable-rpath \\\
 	--disable-termcap \\\
+	%{_test_relink}  \\\
 	--enable-hard-tabs \\\
 	--enable-opaque-curses \\\
 	--enable-opaque-form \\\
 	--enable-opaque-menu \\\
 	--enable-opaque-panel \\\
 	--enable-pc-files \\\
-	--disable-rpath \\\
 	--enable-stdnoreturn \\\
 	--enable-warnings \\\
 	--enable-wgetch-events \\\
@@ -131,6 +133,9 @@ rm -f test/ncurses
 %{_libdir}/*
 
 %changelog
+
+* Tue Dec 30 2025 Thomas E. Dickey
+- testing ncurses 6.6-20251230
 
 * Sat Feb 25 2023 Thomas Dickey
 - amend URLs per rpmlint
